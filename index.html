@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sam'Régale - Ferme Bio Locale</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <header class="header">
+    <div class="nav-container">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">🥕</span>
+            <span>Sam'Régale</span>
+        </a>
+        
+        <!-- AJOUTE CE MENU ICI -->
+        <nav style="display: flex; gap: 20px; margin-left: 30px;">
+            <a href="index.html" style="color: var(--primary); font-weight: 600; text-decoration: none;">Accueil</a>
+            <a href="apropos.html" style="color: var(--primary); font-weight: 600; text-decoration: none;">À propos</a>
+            <a href="avis.html" style="color: var(--primary); font-weight: 600; text-decoration: none; transition: color 0.3s;">Avis</a>
+            <a href="contact.html" style="color: var(--primary); font-weight: 600; text-decoration: none; transition: color 0.3s;">Contact</a>
+        </nav>
+        </nav>
+        <div class="search-bar">
+            <input type="text" placeholder="Rechercher des produits bio..." id="searchInput">
+            <button class="search-btn">🔍</button>
+        </div>
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <a href="login.html" class="login-btn" style="background: var(--primary); color: white; padding: 10px 20px; border-radius: 25px; text-decoration: none; font-weight: 600; transition: all 0.3s; display: flex; align-items: center; gap: 8px;">
+                 Se connecter
+            </a>
+            <a href="#" class="cart" id="cartBtn">
+                <span class="cart-icon">🛒</span>
+                <span id="cartTotal">0,00 €</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </a>
+        </div>
+
+</header>
+
+    <!-- Categories -->
+    <nav class="categories">
+        <div class="categories-container">
+            <a href="#" class="category-item" data-category="legumes">
+                <div class="category-icon">🥦</div>
+                <span>Légumes</span>
+            </a>
+            <a href="#" class="category-item" data-category="fruits">
+                <div class="category-icon">🍎</div>
+                <span>Fruits</span>
+            </a>
+            <a href="#" class="category-item" data-category="paniers">
+                <div class="category-icon"></div>
+                <span>Paniers</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Filters -->
+    <div class="filters">
+        <div class="filters-container">
+            <div class="filter-group">
+                <span>Trier par:</span>
+                <select class="filter-select" id="sortSelect">
+                    <option value="default">Meilleures ventes</option>
+                    <option value="price-asc">Prix croissant</option>
+                    <option value="price-desc">Prix décroissant</option>
+                    <option value="name">Nom A-Z</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <button class="filter-tag" id="bioFilter">🌿 BIO</button>
+                <button class="filter-tag" id="bioFilter">🌿 BIO</button>
+                <button class="filter-tag" style="background: var(--accent);" id="promoFilter">🏷️ Promo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products -->
+    <main class="products-section">
+        <div class="products-grid" id="productsGrid"></div>
+    </main>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-modal-content">
+            <div class="cart-header">
+                <h2>🛒 Mon Panier</h2>
+                <button class="close-cart" id="closeCart">×</button>
+            </div>
+            <div class="cart-body" id="cartBody">
+                <!-- Cart items will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
